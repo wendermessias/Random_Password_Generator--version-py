@@ -7,7 +7,11 @@ import urllib.parse
 # --- CONFIGURAÇÃO DA PÁGINA ---
 st.set_page_config(page_title="Password Generator", page_icon="🔐", layout="centered")
 
+def local_css(file_name):
+    with open(file_name) as f:
+        st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
+local_css("style2.css")
 # --- LÓGICA DO GERADOR ---
 def get_strength(password):
     if not password:
@@ -51,82 +55,13 @@ def generate_password(length, use_low, use_upp, use_num, use_sym, use_spa, no_du
     return password
 
 
-# --- ESTILIZAÇÃO (CSS UNIFICADO) ---
-st.markdown(f"""
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
-
-    .stApp {{ background-color: #121212; font-family: 'Poppins', sans-serif; }}
-
-    .main-card {{
-        background-color: #000000;
-        border: 2px solid #ffffff;
-        border-radius: 8px;
-        padding: 30px;
-        box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px;
-        color: #FFFFFD;
-        margin-bottom: 20px;
-    }}
-
-    .custom-title {{
-        font-weight: 600; font-size: 1.5rem; text-align: center;
-        padding-bottom: 1rem; border-bottom: 1px solid #858bb2;
-        color: #CF73FE; margin-bottom: 25px;
-    }}
-
-    /* Alerta de Protocolo de Risco */
-    .risk-alert {{
-        color: #ff4b4b;
-        font-size: 0.8rem;
-        text-align: center;
-        margin-top: 20px;
-        margin-bottom: 5px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }}
-
-    /* Botão de WhatsApp */
-    .whatsapp-btn {{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #25D366;
-        color: white !important;
-        padding: 12px;
-        border-radius: 5px;
-        text-decoration: none;
-        font-weight: bold;
-        transition: 0.3s;
-        border: none;
-    }}
-    .whatsapp-btn:hover {{
-        background-color: #128C7E;
-        box-shadow: 0px 0px 15px #25D366;
-    }}
-
-    /* Estilo dos Botões do Streamlit (Gerar) */
-    div.stButton > button {{
-        width: 100%; background-color: #C242FF !important;
-        color: white !important; border: none !important; 
-        border-radius: 5px !important; text-transform: uppercase !important; 
-        font-weight: bold !important; box-shadow: 3px 4px 1px 0px #2F0B55;
-    }}
-
-    .footer-link {{ text-decoration: none; color: #ffffff; text-shadow: 0px 0px 10px #CF73FE; font-weight: bold; }}
-    .stProgress > div > div > div > div {{ background-color: #CF73FE; }}
-</style>
-""", unsafe_allow_html=True)
-
-# --- INTERFACE PRINCIPAL ---
-st.markdown('<div class="main-card">', unsafe_allow_html=True)
 st.markdown('<p class="custom-title">Password Generator</p>', unsafe_allow_html=True)
 
 if 'generated_password' not in st.session_state:
     st.session_state.generated_password = ""
 
 # Campo para nome do App
-app_name = st.text_input("For which app is this password?", placeholder="Ex: GitHub, Instagram...")
+app_name = st.text_input("Para qual aplicativo é essa senha?", placeholder="Ex: GitHub, Instagram...")
 
 if st.session_state.generated_password:
     app_label = app_name if app_name else "App não especificado"
@@ -183,7 +118,7 @@ st.markdown('</div>', unsafe_allow_html=True)
 
 # --- RODAPÉ ---
 st.markdown(
-    f'<div style="text-align: center; color: #FFFFFD; font-size: 0.8rem; margin-top: 20px;">'
+    f'<div style="text-align: center; color: #FFFFFD; margin-top: 20px;">'
     f'© 2025 all rights reserved to <a class="footer-link" href="https://github.com/wendermessias" target="_blank">WENDER MESSIAS</a>'
     f'</div>',
     unsafe_allow_html=True
