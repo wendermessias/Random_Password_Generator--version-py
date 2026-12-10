@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>/*__APP_CSS__*/</style>
+  </head>
+  <body>
+    <main class="generator" aria-labelledby="generator-title">
+      <header class="hero">
+        <span class="eyebrow">FERRAMENTA DE PRIVACIDADE</span>
+        <h1 id="generator-title">Crie sua credencial</h1>
+        <p>Geração aleatória no navegador. O segredo não é enviado ao servidor.</p>
+      </header>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Tipo de credencial">
+        <button class="mode-tab active" id="tab-password" role="tab" aria-selected="true" aria-controls="panel-password" data-mode="password">Senha aleatória</button>
+        <button class="mode-tab" id="tab-passphrase" role="tab" aria-selected="false" aria-controls="panel-passphrase" data-mode="passphrase">Frase-senha</button>
+        <button class="mode-tab" id="tab-pin" role="tab" aria-selected="false" aria-controls="panel-pin" data-mode="pin">PIN</button>
+      </nav>
+
+      <section class="mode-panel" id="panel-password" role="tabpanel" aria-labelledby="tab-password">
+        <div class="field-row">
+          <div>
+            <label for="preset">Preset</label>
+            <select id="preset">
+              <option value="balanced">Equilibrada</option>
+              <option value="compatible">Compatível com sites</option>
+              <option value="easy">Fácil de digitar</option>
+              <option value="custom">Personalizada</option>
+            </select>
+          </div>
+          <div class="length-value"><span id="password-length-value">20</span><small>caracteres</small></div>
+        </div>
+        <label class="range-label" for="password-length">Comprimento</label>
+        <input id="password-length" type="range" min="8" max="64" value="20">
+        <div class="range-ends"><span>8</span><span>64</span></div>
+
+        <fieldset>
+          <legend>Caracteres permitidos</legend>
+          <div class="check-grid">
+            <label class="check-option"><input id="lowercase" type="checkbox" checked> <span>Letras minúsculas <small>a–z</small></span></label>
+            <label class="check-option"><input id="uppercase" type="checkbox" checked> <span>Letras maiúsculas <small>A–Z</small></span></label>
+            <label class="check-option"><input id="numbers" type="checkbox" checked> <span>Números <small>0–9</small></span></label>
+            <label class="check-option"><input id="symbols" type="checkbox" checked> <span>Símbolos</span></label>
+          </div>
+          <label class="field-label" for="custom-symbols">Símbolos permitidos</label>
+          <input id="custom-symbols" type="text" value="!@#$%&*+-_?" maxlength="40" autocomplete="off">
+          <div class="check-grid compact">
+            <label class="check-option"><input id="exclude-ambiguous" type="checkbox"> <span>Excluir parecidos <small>O, 0, I, l, 1</small></span></label>
+            <label class="check-option"><input id="no-duplicates" type="checkbox"> <span>Não repetir caracteres</span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="mode-panel hidden" id="panel-passphrase" role="tabpanel" aria-labelledby="tab-passphrase" hidden>
+        <p class="section-intro">Palavras aleatórias são mais fáceis de memorizar. A lista é local e não depende de uma API.</p>
+        <div class="field-row">
+          <div>
+            <label for="word-count">Quantidade de palavras</label>
+            <select id="word-count">
+              <option value="4">4 palavras</option>
+              <option value="5">5 palavras</option>
+              <option value="6">6 palavras</option>
+              <option value="7">7 palavras</option>
+              <option value="8" selected>8 palavras</option>
+              <option value="10">10 palavras</option>
+              <option value="12">12 palavras</option>
+            </select>
+          </div>
+          <div>
+            <label for="separator">Separador</label>
+            <select id="separator">
+              <option value="-">Hífen</option>
+              <option value=" ">Espaço</option>
+              <option value=".">Ponto</option>
+            </select>
+          </div>
+        </div>
+        <div class="check-grid compact">
+          <label class="check-option"><input id="capitalize-words" type="checkbox"> <span>Iniciar palavras com maiúscula</span></label>
+          <label class="check-option"><input id="passphrase-number" type="checkbox"> <span>Adicionar número ao final</span></label>
+        </div>
+      </section>
+
+      <section class="mode-panel hidden" id="panel-pin" role="tabpanel" aria-labelledby="tab-pin" hidden>
+        <p class="section-intro">PIN numérico aleatório para dispositivos e códigos de acesso.</p>
+        <div class="field-row">
+          <div>
+            <label for="pin-length">Comprimento</label>
+            <select id="pin-length">
+              <option value="4">4 dígitos</option>
+              <option value="6" selected>6 dígitos</option>
+              <option value="8">8 dígitos</option>
+              <option value="10">10 dígitos</option>
+              <option value="12">12 dígitos</option>
+            </select>
+          </div>
+        </div>
+        <label class="check-option standalone"><input id="pin-no-duplicates" type="checkbox"> <span>Não repetir dígitos</span></label>
+        <p class="hint">Zeros no início são permitidos.</p>
+      </section>
+
+      <div class="service-field">
+        <label for="service-name">Nome do serviço <span>opcional</span></label>
+        <input id="service-name" type="text" maxlength="40" placeholder="Ex.: GitHub" autocomplete="off">
+      </div>
+
+      <div class="actions">
+        <button class="primary-button" id="generate-button" type="button">Gerar credencial</button>
+        <button class="secondary-button" id="clear-button" type="button" title="Limpar resultado">Limpar</button>
+      </div>
+      <p class="error-message" id="error-message" role="alert" hidden></p>
+
+      <section class="result-card hidden" id="result-card" aria-live="polite" hidden>
+        <div class="result-heading">
+          <div>
+            <span class="eyebrow">RESULTADO</span>
+            <h2 id="result-title">Sua senha</h2>
+          </div>
+          <span class="strength-badge" id="strength-badge">—</span>
+        </div>
+        <div class="secret-row">
+          <input id="secret-output" type="password" readonly aria-label="Credencial gerada" autocomplete="off" spellcheck="false">
+          <button class="icon-button" id="toggle-visibility" type="button" aria-label="Mostrar credencial" title="Mostrar/ocultar">◉</button>
+        </div>
+        <div class="strength-track"><span id="strength-fill"></span></div>
+        <p class="strength-detail" id="strength-detail"></p>
+        <div class="result-actions">
+          <button class="copy-button" id="copy-button" type="button">Copiar</button>
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <footer class="privacy-note">
+        <span aria-hidden="true">🔒</span>
+        <p><strong>Privacidade:</strong> gerado neste navegador com Web Crypto. Não há histórico, armazenamento ou compartilhamento.</p>
+      </footer>
+
+      <footer class="signature-footer" aria-label="Assinatura do desenvolvedor">
+        <img src="data:image/svg+xml;base64,/*__SIGNATURE__*/" alt="messias.dev">
+        <p>Código, proteção e confiança.</p>
+        <a class="signature-email" href="mailto:wendermessias.dev@gmail.com">wendermessias.dev@gmail.com</a>
+      </footer>
+    </main>
+    <script>//__APP_JS__</script>
+  </body>
+</html>

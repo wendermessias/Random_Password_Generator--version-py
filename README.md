@@ -1,43 +1,58 @@
-🔐 Password Generator (Cyberpunk Edition)
+# Gerador de Senhas
 
-Um gerador de senhas robusto e intuitivo, construído com foco em segurança e facilidade de compartilhamento. O projeto possui um visual moderno inspirado na estética dark/cyberpunk.
+Aplicativo de portfólio em Python, Streamlit, HTML, CSS e JavaScript. A interface oferece geração de senhas aleatórias, frases-senha e PINs. Os valores secretos são gerados no navegador com a Web Crypto API e não são enviados ao Python, a uma API ou a um serviço de compartilhamento.
 
-🛠️ Linguagem e Tecnologias
+## Recursos
 
-Python 3.x: Linguagem principal.
+- **Senha aleatória:** comprimento de 8 a 64 caracteres, presets de compatibilidade e personalização de categorias.
+- **Frase-senha:** combinação de palavras de uma lista local, com separador, capitalização e número opcional.
+- **PIN:** de 4 a 12 dígitos, com opção de não repetir números.
+- Inclui pelo menos um caractere de cada categoria selecionada nas senhas aleatórias.
+- Permite excluir caracteres ambíguos e impedir repetições quando a combinação escolhida comporta o comprimento pedido.
+- Permite mostrar/ocultar, copiar e gerar novamente. Não mantém histórico nem grava senhas no navegador.
+- Exibe uma estimativa explicada de entropia, sem enviar o segredo para fora do navegador.
+- Interface responsiva em português, com título e descrição centralizados em telas estreitas.
+- Assinatura Messias.Dev no rodapé com a frase “Código, proteção e confiança.” e contato por e-mail.
 
-Streamlit: Framework utilizado para criar a interface web moderna e responsiva.
+## Requisitos
 
-RegEx: Utilizado para o cálculo de força da senha em tempo real.
+- Python 3.10 ou superior
+- Node.js 18 ou superior para executar os testes de lógica
 
-✨ Funcionalidades
+## Executar localmente
 
-Personalização Total: Escolha o comprimento (4 a 37 caracteres) e tipos de caracteres (letras, números, símbolos e espaços).
+Na pasta do projeto:
 
-Identificação: Campo exclusivo para digitar para qual app/serviço a senha está sendo criada.
+```bash
+python -m venv .venv
+```
 
-Medidor de Força: Feedback visual instantâneo (Fraca, Média ou Forte).
+Ative o ambiente e instale a dependência:
 
-Compartilhamento via WhatsApp: Envie a senha diretamente para o seu WhatsApp com um clique.
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
 
-Segurança: Opção para evitar caracteres duplicados.
+## Testes
 
-🚀 Como usar
+```bash
+node --test tests/password-tools.test.cjs
+```
 
-Instale o Streamlit (caso não tenha):
+## Privacidade e limites
 
-Bash
-pip install streamlit
-Execute o projeto: Navegue até a pasta do arquivo e digite:
+A senha é criada dentro do componente do navegador com `crypto.getRandomValues`. O componente não envia o valor ao servidor Streamlit, não usa links de compartilhamento e não salva histórico. O navegador precisa oferecer a Web Crypto API; `localhost` e páginas HTTPS são contextos seguros aceitos pelos navegadores modernos.
 
-Bash
-streamlit run seu_arquivo.py
-Gerando sua senha:
+A estimativa de força é aproximada e depende das opções escolhidas. Frases-senha usam uma lista local de palavras e exibem a entropia teórica baseada no tamanho dessa lista.
 
-No campo "For which app...", digite o nome do serviço (ex: GitHub).
+## Estrutura
 
-Ajuste o tamanho e as opções desejadas.
+- `app.py`: carrega o componente no Streamlit.
+- `web/index.html`: interface e controles.
+- `web/app.css`: estilos responsivos.
+- `web/password-tools.js`: geradores executados no navegador.
+- `web/assinatura-messias-dev.svg`: arte da assinatura exibida no rodapé junto da frase e do contato.
+- `tests/password-tools.test.cjs`: testes automatizados da lógica.
 
-Clique no botão GENERATE PASSWORD.
-
-Use o botão de Copiar (ícone no canto da senha) ou clique em Partilhar no WhatsApp para salvar.
+Desenvolvido por Wender Messias.
