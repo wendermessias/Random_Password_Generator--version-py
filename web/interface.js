@@ -70,12 +70,11 @@
     const strength = tools.estimateStrength(bits);
     const resultCard = byId("result-card");
     const secret = byId("secret-output");
-    const serviceName = byId("service-name").value.trim();
     secret.value = value;
     secret.type = "password";
     byId("toggle-visibility").textContent = "◉";
     byId("toggle-visibility").setAttribute("aria-label", "Mostrar credencial");
-    byId("result-title").textContent = serviceName ? `Credencial para ${serviceName}` : "Sua credencial";
+    byId("result-title").textContent = "Sua credencial";
     const badge = byId("strength-badge");
     badge.textContent = strength.label;
     badge.className = `strength-badge ${strength.level}`;
@@ -170,7 +169,6 @@
   byId("generate-button").addEventListener("click", generate);
   byId("clear-button").addEventListener("click", () => {
     clearResult();
-    byId("service-name").value = "";
     showError("");
   });
   byId("toggle-visibility").addEventListener("click", () => {

@@ -249,16 +249,6 @@ legend {
   font-size: 0.78rem;
 }
 
-.service-field {
-  margin-top: 1rem;
-}
-
-.service-field label span {
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 400;
-}
-
 .actions {
   display: flex;
   gap: 0.65rem;

@@ -29,6 +29,7 @@ st.markdown(
     <style>
       .portfolio-title {
         margin: 0.35rem 0 0.55rem;
+        padding: 0 !important;
         text-align: center;
         white-space: nowrap;
         font-size: clamp(1.25rem, 5vw, 2rem);
