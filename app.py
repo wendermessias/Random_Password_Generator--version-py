@@ -3,7 +3,7 @@ from pathlib import Path
 
 import streamlit as st
 
-st.set_page_config(page_title="Gerador de Senhas", page_icon="🔐", layout="centered")
+st.set_page_config(page_title="Gerador de Senhas", page_icon="🔐", layout="wide")
 
 PASTA_PROJETO = Path(__file__).resolve().parent
 PASTA_WEB = PASTA_PROJETO / "web"
@@ -28,7 +28,7 @@ st.markdown(
     """
     <style>
       .portfolio-title {
-        margin: 0.35rem 0 0.55rem;
+        margin: 0.1rem 0 0.35rem;
         padding: 0 !important;
         text-align: center;
         white-space: nowrap;
@@ -36,7 +36,7 @@ st.markdown(
         line-height: 1.2;
       }
       .portfolio-caption {
-        margin: 0 auto 1.6rem;
+        margin: 0 auto 0.8rem;
         color: #9b9aa6;
         text-align: center;
         font-size: 0.9rem;
@@ -44,7 +44,7 @@ st.markdown(
       }
       @media (max-width: 520px) {
         .portfolio-title { font-size: clamp(1.15rem, 5.2vw, 1.45rem); }
-        .portfolio-caption { margin-bottom: 1.25rem; }
+        .portfolio-caption { margin-bottom: 0.65rem; }
       }
     </style>
     <h1 class="portfolio-title">Gerador de senhas</h1>
@@ -52,4 +52,4 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-st.components.v1.html(carregar_interface(), height=1120, scrolling=True)
+st.components.v1.html(carregar_interface(), height=900, scrolling=True)

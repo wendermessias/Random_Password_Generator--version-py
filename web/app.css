@@ -22,7 +22,7 @@
 
 body {
   margin: 0;
-  padding: 1rem;
+  padding: 0.65rem;
   background: #101019;
   color: #f4f2fa;
 }
@@ -38,9 +38,9 @@ button {
 }
 
 .generator {
-  width: min(100%, 760px);
+  width: min(100%, 1200px);
   margin: 0 auto;
-  padding: clamp(1rem, 4vw, 2rem);
+  padding: clamp(1rem, 2vw, 1.5rem);
   border: 1px solid #303044;
   border-radius: 1.25rem;
   background: linear-gradient(145deg, #181824, #12121b 70%);
@@ -48,7 +48,7 @@ button {
 }
 
 .hero {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .eyebrow {
@@ -71,12 +71,40 @@ button {
   margin: 0.5rem 0 0;
 }
 
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(15rem, 0.92fr);
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.options-card,
+.result-card {
+  min-width: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: #15151f;
+}
+
+.options-heading h2 {
+  margin: 0.25rem 0;
+  font-size: 1.2rem;
+}
+
+.options-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 .mode-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.4rem;
   padding: 0.35rem;
-  margin: 1.25rem 0;
+  margin: 1rem 0;
   border: 1px solid var(--line);
   border-radius: 0.85rem;
   background: #12121b;
@@ -114,7 +142,7 @@ select:focus-visible {
 }
 
 .mode-panel {
-  min-height: 17rem;
+  min-height: 15rem;
   padding: 0.25rem 0 0.5rem;
 }
 
@@ -300,11 +328,51 @@ legend {
 }
 
 .result-card {
-  margin-top: 1.2rem;
-  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
   border: 1px solid #5a3e70;
   border-radius: 0.95rem;
   background: linear-gradient(145deg, #211a2b, #191824);
+}
+
+.empty-result {
+  display: flex;
+  flex: 1;
+  min-height: 18rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.empty-result-icon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 1px solid #8c57a955;
+  border-radius: 1rem;
+  background: #ffffff08;
+  font-size: 1.7rem;
+}
+
+.empty-result h3 {
+  margin: 1rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.empty-result p {
+  max-width: 18rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.result-content {
+  margin-top: 0.6rem;
 }
 
 .result-heading {
@@ -396,6 +464,22 @@ legend {
   line-height: 1.5;
 }
 
+.pin-security-note {
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #8c57a955;
+  border-radius: 0.7rem;
+  background: #ffffff08;
+  color: #d7d2e2;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.pin-security-note strong,
+.pin-security-note span {
+  color: #f1d8ff;
+}
+
 .result-actions {
   display: flex;
   align-items: center;
@@ -440,12 +524,12 @@ legend {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 1.4rem 0 0.2rem;
+  margin: 0.9rem 0 0.1rem;
 }
 
 .signature-footer img {
   display: block;
-  width: min(100%, 250px);
+  width: min(100%, 210px);
   height: auto;
 }
 
@@ -469,7 +553,7 @@ legend {
   text-decoration: underline;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 760px) {
   body {
     padding: 0.35rem;
   }
@@ -512,6 +596,20 @@ legend {
 
   .signature-footer img {
     width: min(78%, 220px);
+  }
+}
+
+@media (max-width: 760px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .result-card {
+    min-height: 16rem;
+  }
+
+  .empty-result {
+    min-height: 12rem;
   }
 }
 

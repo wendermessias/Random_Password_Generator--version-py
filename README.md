@@ -11,6 +11,7 @@ Aplicativo de portfólio em Python, Streamlit, HTML, CSS e JavaScript. A interfa
 - Permite excluir caracteres ambíguos e impedir repetições quando a combinação escolhida comporta o comprimento pedido.
 - Permite mostrar/ocultar, copiar e gerar novamente. Não mantém histórico nem grava senhas no navegador.
 - Exibe uma estimativa explicada de entropia, sem enviar o segredo para fora do navegador.
+- Interface em duas áreas: opções à esquerda e resultado sempre visível à direita; no celular, os painéis ficam empilhados.
 - Interface responsiva em português, com título e descrição centralizados em telas estreitas.
 - Assinatura Messias.Dev no rodapé com a frase “Código, proteção e confiança.” e contato por e-mail.
 
@@ -49,7 +50,7 @@ A estimativa de força é aproximada e depende das opções escolhidas. Frases-s
 ## Estrutura
 
 - `app.py`: carrega o componente no Streamlit.
-- `web/index.html`: interface e controles.
+- `web/index.html`: interface, controles e painel permanente de resultado.
 - `web/app.css`: estilos responsivos.
 - `web/password-tools.js`: geradores executados no navegador.
 - `web/assinatura-messias-dev.svg`: arte da assinatura exibida no rodapé junto da frase e do contato.

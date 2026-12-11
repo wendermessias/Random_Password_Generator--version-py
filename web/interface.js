@@ -19,8 +19,10 @@
   }
 
   function clearResult() {
-    byId("result-card").hidden = true;
-    byId("result-card").classList.add("hidden");
+    byId("empty-result").hidden = false;
+    byId("result-content").hidden = true;
+    byId("result-content").classList.add("hidden");
+    byId("pin-security-note").hidden = true;
     byId("secret-output").value = "";
     byId("copy-status").textContent = "";
   }
@@ -42,6 +44,17 @@
       passphrase: "Gerar frase-senha",
       pin: "Gerar PIN",
     }[mode];
+    byId("result-title").textContent = {
+      password: "Sua senha",
+      passphrase: "Sua frase-senha",
+      pin: "Seu PIN",
+    }[mode];
+    byId("empty-result-title").textContent = {
+      password: "Sua senha aparecerá aqui",
+      passphrase: "Sua frase-senha aparecerá aqui",
+      pin: "Seu PIN aparecerá aqui",
+    }[mode];
+    byId("empty-result-copy").textContent = "Ajuste as opções e gere uma credencial para ver o resultado.";
     showError("");
   }
 
@@ -68,23 +81,32 @@
 
   function renderResult(value, bits, detail) {
     const strength = tools.estimateStrength(bits);
-    const resultCard = byId("result-card");
     const secret = byId("secret-output");
     secret.value = value;
     secret.type = "password";
     byId("toggle-visibility").textContent = "◉";
     byId("toggle-visibility").setAttribute("aria-label", "Mostrar credencial");
-    byId("result-title").textContent = "Sua credencial";
+    byId("result-title").textContent = {
+      password: "Sua senha",
+      passphrase: "Sua frase-senha",
+      pin: "Seu PIN",
+    }[activeMode];
     const badge = byId("strength-badge");
-    badge.textContent = strength.label;
-    badge.className = `strength-badge ${strength.level}`;
+    badge.textContent = activeMode === "pin" ? `${bits.toFixed(1)} bits` : strength.label;
+    badge.className = activeMode === "pin" ? "strength-badge" : `strength-badge ${strength.level}`;
     const fill = byId("strength-fill");
-    fill.style.width = `${Math.min((bits / 128) * 100, 100)}%`;
-    fill.style.background = strength.level === "strong" ? "var(--good)" : strength.level === "medium" ? "var(--warning)" : "var(--danger)";
-    byId("strength-detail").textContent = `${detail} · estimativa aproximada de ${Math.round(bits)} bits.`;
+    const scaleBits = activeMode === "pin" ? 40 : 128;
+    fill.style.width = `${Math.min((bits / scaleBits) * 100, 100)}%`;
+    fill.style.background = activeMode === "pin"
+      ? "var(--accent)"
+      : strength.level === "strong" ? "var(--good)" : strength.level === "medium" ? "var(--warning)" : "var(--danger)";
+    const bitEstimate = activeMode === "pin" ? bits.toFixed(1) : Math.round(bits);
+    byId("strength-detail").textContent = `${detail} · estimativa aproximada de ${bitEstimate} bits.`;
+    byId("pin-security-note").hidden = activeMode !== "pin";
     byId("copy-status").textContent = "";
-    resultCard.hidden = false;
-    resultCard.classList.remove("hidden");
+    byId("empty-result").hidden = true;
+    byId("result-content").hidden = false;
+    byId("result-content").classList.remove("hidden");
   }
 
   function generate() {
@@ -120,8 +142,13 @@
         renderResult(result.value, bits, `${result.wordCount} palavras escolhidas de uma lista local com ${result.wordListSize} palavras`);
       } else {
         const length = Number(byId("pin-length").value);
-        const result = tools.generatePin(length, byId("pin-no-duplicates").checked);
-        const bits = length * Math.log2(10);
+        const noDuplicates = byId("pin-no-duplicates").checked;
+        const result = tools.generatePin(length, noDuplicates);
+        const combinations = noDuplicates
+          ? Array.from({ length }, (_, index) => 10 - index).reduce((total, choices) => total * choices, 1)
+          : 10 ** length;
+        const bits = Math.log2(combinations);
+        byId("pin-combinations").textContent = combinations.toLocaleString("pt-BR");
         renderResult(result.value, bits, `${length} dígitos${byId("pin-no-duplicates").checked ? " sem repetição" : ""}`);
       }
     } catch (error) {
