@@ -16,15 +16,33 @@
   --danger: #ff7c86;
 }
 
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  padding: 0.65rem;
   background: #101019;
   color: #f4f2fa;
+}
+
+[data-testid="stHeader"] {
+  display: none;
+}
+
+[data-testid="stMainBlockContainer"] {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+[data-testid="stHtml"] {
+  margin: 0 !important;
 }
 
 button,
@@ -39,12 +57,35 @@ button {
 
 .generator {
   width: min(100%, 1200px);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   margin: 0 auto;
   padding: clamp(1rem, 2vw, 1.5rem);
   border: 1px solid #303044;
   border-radius: 1.25rem;
   background: linear-gradient(145deg, #181824, #12121b 70%);
   box-shadow: 0 1.5rem 4rem #0005;
+}
+
+.portfolio-heading {
+  margin: 0 0 0.8rem;
+  text-align: center;
+}
+
+.portfolio-title {
+  margin: 0.1rem 0 0.35rem;
+  padding: 0 !important;
+  font-size: clamp(1.25rem, 5vw, 2rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.portfolio-caption {
+  margin: 0 auto;
+  color: #9b9aa6;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .hero {
@@ -73,6 +114,7 @@ button {
 
 .workspace {
   display: grid;
+  flex: 1;
   grid-template-columns: minmax(0, 1.08fr) minmax(15rem, 0.92fr);
   align-items: stretch;
   gap: 1rem;
@@ -524,7 +566,8 @@ legend {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 0.9rem 0 0.1rem;
+  margin: auto 0 0.1rem;
+  padding-top: 0.9rem;
 }
 
 .signature-footer img {
@@ -554,13 +597,17 @@ legend {
 }
 
 @media (max-width: 760px) {
-  body {
-    padding: 0.35rem;
-  }
-
   .generator {
     padding: 1rem 0.85rem;
     border-radius: 0.85rem;
+  }
+
+  .portfolio-title {
+    font-size: clamp(1.15rem, 5.2vw, 1.45rem);
+  }
+
+  .portfolio-caption {
+    margin-bottom: 0.65rem;
   }
 
   .mode-tabs {
